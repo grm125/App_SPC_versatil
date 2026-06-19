@@ -1,0 +1,173 @@
+
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+        <style>
+            table { border-collapse: collapse; }
+            td, th { border: 1px solid #cbd5e1; font-family: Arial, sans-serif; font-size: 10pt; padding: 6px; }
+            .main-header { font-weight: bold; background-color: #1e3a8a; color: white; text-align: center; }
+            .sec-header { font-weight: bold; background-color: #475569; color: white; }
+            .bold-label { font-weight: bold; background-color: #f1f5f9; color: #334155; text-align: left; }
+            .title-bar { font-weight: bold; font-size: 13pt; background-color: #0f172a; color: white; text-align: center; }
+            .separator-col { border: none; background-color: #ffffff; width: 40px; }
+            
+            /* Clases analíticas para prevenir la conversión automática a fecha y forzar tipos numéricos */
+            .num-2d { text-align: right; mso-number-format:"0\.00"; }
+            .num-4d { text-align: right; mso-number-format:"0\.0000"; }
+            .txt-forced { text-align: center; mso-number-format:"\@"; }
+            
+            /* Clases de trazabilidad gráfica inline preexistentes */
+            .excel-chart-limit { font-family: monospace; font-size: 10pt; color: #ef4444; font-weight: bold; text-align: center; }
+            .excel-chart-spc { font-family: monospace; font-size: 10pt; color: #2563eb; font-weight: bold; text-align: center; }
+            .excel-chart-spc-alarm { font-family: monospace; font-size: 10pt; color: #b91c1c; font-weight: bold; text-align: center; }
+        </style>
+        </head>
+        <body>
+        <table><tr><th colspan="17" class="title-bar">SPC PROCESS REPORT - DIM 1</th></tr><tr class="main-header">
+                <th>Timestamp</th>
+                <th>Time</th>
+                <th>Verktøy</th>
+                <th>Måleinstrument</th>
+                <th>Tol MIN</th>
+                <th>Tol MAKS</th>
+                <th>Del Nr.</th>
+                <th>P1</th>
+                <th>P2</th>
+                <th>P3</th>
+                <th>Gjennomsnitt (μ)</th>
+                <th>Ovalitet</th>
+                <th>Status Tol</th>
+                <th>Status Oval</th>
+                <th>Resultat</th>
+                <th>Modus</th>
+                <th>Grafisk Trend (MIN vs MAKS)</th></tr><tr>
+                        <td class="txt-forced">2026-06-17</td>
+                        <td class="txt-forced">12:37:44</td>
+                        <td class="txt-forced">20</td>
+                        <td class="txt-forced">1</td>
+                        <td class="num-2d">19,9</td>
+                        <td class="num-2d">20,1</td>
+                        <td class="txt-forced" style="font-weight:bold;">#20</td>
+                        <td class="num-2d">20</td>
+                        <td class="num-2d">20,01</td>
+                        <td class="num-2d">19,99</td>
+                        <td class="num-4d" style="background-color: #f0fdf4; font-weight: bold;">20,0000</td>
+                        <td class="num-4d" style="background-color: #faf5ff;">0,0200</td>
+                        <td class="txt-forced" style="font-weight: bold;">OK</td>
+                        <td class="txt-forced">OK</td>
+                        <td class="txt-forced" style="font-weight: bold;">APPROVED</td>
+                        <td class="txt-forced">NORMAL</td>
+                        <td class="excel-chart-spc">[·······●·······]</td></tr><tr>
+                        <td class="txt-forced">2026-06-17</td>
+                        <td class="txt-forced">12:37:53</td>
+                        <td class="txt-forced">20</td>
+                        <td class="txt-forced">1</td>
+                        <td class="num-2d">19,9</td>
+                        <td class="num-2d">20,1</td>
+                        <td class="txt-forced" style="font-weight:bold;">#40</td>
+                        <td class="num-2d">20</td>
+                        <td class="num-2d">20,1</td>
+                        <td class="num-2d">20</td>
+                        <td class="num-4d" style="background-color: #f0fdf4; font-weight: bold;">20,0333</td>
+                        <td class="num-4d" style="background-color: #faf5ff;">0,1000</td>
+                        <td class="txt-forced" style="font-weight: bold;">OK</td>
+                        <td class="txt-forced">FAIL</td>
+                        <td class="txt-forced" style="font-weight: bold;">REJECTED</td>
+                        <td class="txt-forced">NORMAL</td>
+                        <td class="excel-chart-spc">[·······|·●·····]</td></tr><tr>
+                        <td class="txt-forced">2026-06-17</td>
+                        <td class="txt-forced">12:38:03</td>
+                        <td class="txt-forced">20</td>
+                        <td class="txt-forced">1</td>
+                        <td class="num-2d">19,9</td>
+                        <td class="num-2d">20,1</td>
+                        <td class="txt-forced" style="font-weight:bold;">#39</td>
+                        <td class="num-2d">20</td>
+                        <td class="num-2d">20,01</td>
+                        <td class="num-2d">20,01</td>
+                        <td class="num-4d" style="background-color: #f0fdf4; font-weight: bold;">20,0067</td>
+                        <td class="num-4d" style="background-color: #faf5ff;">0,0100</td>
+                        <td class="txt-forced" style="font-weight: bold;">OK</td>
+                        <td class="txt-forced">OK</td>
+                        <td class="txt-forced" style="font-weight: bold;">APPROVED</td>
+                        <td class="txt-forced">NORMAL</td>
+                        <td class="excel-chart-spc">[·······●·······]</td></tr><tr>
+                        <td class="txt-forced">2026-06-17</td>
+                        <td class="txt-forced">12:38:12</td>
+                        <td class="txt-forced">20</td>
+                        <td class="txt-forced">1</td>
+                        <td class="num-2d">19,9</td>
+                        <td class="num-2d">20,1</td>
+                        <td class="txt-forced" style="font-weight:bold;">#38</td>
+                        <td class="num-2d">19,99</td>
+                        <td class="num-2d">19,99</td>
+                        <td class="num-2d">20</td>
+                        <td class="num-4d" style="background-color: #f0fdf4; font-weight: bold;">19,9933</td>
+                        <td class="num-4d" style="background-color: #faf5ff;">0,0100</td>
+                        <td class="txt-forced" style="font-weight: bold;">OK</td>
+                        <td class="txt-forced">OK</td>
+                        <td class="txt-forced" style="font-weight: bold;">APPROVED</td>
+                        <td class="txt-forced">NORMAL</td>
+                        <td class="excel-chart-spc">[·······●·······]</td></tr><tr>
+                        <td class="txt-forced">2026-06-17</td>
+                        <td class="txt-forced">12:38:22</td>
+                        <td class="txt-forced">20</td>
+                        <td class="txt-forced">1</td>
+                        <td class="num-2d">19,9</td>
+                        <td class="num-2d">20,1</td>
+                        <td class="txt-forced" style="font-weight:bold;">#37</td>
+                        <td class="num-2d">19,98</td>
+                        <td class="num-2d">19,98</td>
+                        <td class="num-2d">19,99</td>
+                        <td class="num-4d" style="background-color: #f0fdf4; font-weight: bold;">19,9833</td>
+                        <td class="num-4d" style="background-color: #faf5ff;">0,0100</td>
+                        <td class="txt-forced" style="font-weight: bold;">OK</td>
+                        <td class="txt-forced">OK</td>
+                        <td class="txt-forced" style="font-weight: bold;">APPROVED</td>
+                        <td class="txt-forced">NORMAL</td>
+                        <td class="excel-chart-spc">[······●|·······]</td></tr><tr>
+                        <td class="txt-forced">2026-06-17</td>
+                        <td class="txt-forced">12:38:34</td>
+                        <td class="txt-forced">20</td>
+                        <td class="txt-forced">1</td>
+                        <td class="num-2d">19,9</td>
+                        <td class="num-2d">20,1</td>
+                        <td class="txt-forced" style="font-weight:bold;">#40</td>
+                        <td class="num-2d">19,97</td>
+                        <td class="num-2d">19,97</td>
+                        <td class="num-2d">19,98</td>
+                        <td class="num-4d" style="background-color: #f0fdf4; font-weight: bold;">19,9733</td>
+                        <td class="num-4d" style="background-color: #faf5ff;">0,0100</td>
+                        <td class="txt-forced" style="font-weight: bold;">OK</td>
+                        <td class="txt-forced">OK</td>
+                        <td class="txt-forced" style="font-weight: bold;">APPROVED</td>
+                        <td class="txt-forced">NORMAL</td>
+                        <td class="excel-chart-spc">[·····●·|·······]</td></tr><tr><td colspan="18" style="border:none; height:30px;"></td></tr><tr><th colspan="4" class="title-bar">STATISTISK PROSESSKONTROLL (SPC) STATS</th><th colspan="13" style="border:none;"></th></tr><tr>
+                    <td class="bold-label" style="width:130px;">Dato</td>
+                    <td class="txt-forced">2026-06-17</td>
+                    <td class="bold-label" style="width:130px;">Cp (Korttid-Maskin)</td>
+                    <td class="num-2d" style="font-weight:bold; color:#16a34a;">2,12</td>
+                    <td colspan="13" style="border:none;"></td></tr><tr>
+                    <td class="bold-label" style="width:130px;">Ordrenummer</td>
+                    <td class="txt-forced">66565</td>
+                    <td class="bold-label" style="width:130px;">Cpk (Korttid-Kapasitet)</td>
+                    <td class="num-2d" style="font-weight:bold; color:#1e40af;">2,08</td>
+                    <td colspan="13" style="border:none;"></td></tr><tr>
+                    <td class="bold-label" style="width:130px;">Artikkelnummer</td>
+                    <td class="txt-forced">18946</td>
+                    <td class="bold-label" style="width:130px;">Pp (Langtid-Ytelse)</td>
+                    <td class="num-2d" style="color:#475569;">1,18</td>
+                    <td colspan="13" style="border:none;"></td></tr><tr>
+                    <td class="bold-label" style="width:130px;">Maskin</td>
+                    <td class="txt-forced">1</td>
+                    <td class="bold-label" style="width:130px;">Ppk (Langtid-Ytelse)</td>
+                    <td class="num-2d" style="font-weight:bold; color:#b91c1c;">1,16</td>
+                    <td colspan="13" style="border:none;"></td></tr><tr>
+                    <td class="bold-label" style="width:130px;">Prosess-Snitt (μ)</td>
+                    <td class="txt-forced">19,9983</td>
+                    <td class="bold-label" style="width:130px;">Standardavvik (s)</td>
+                    <td class="num-4d" style="">0,0283</td>
+                    <td colspan="13" style="border:none;"></td></tr>
+        </table>
+        </body>
+        </html>

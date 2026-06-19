@@ -1,0 +1,5 @@
+1.- pip install pandas openpyxl beautifulsoup4 lxml  (ejecutar en phyton)
+
+2.- cd "C:\Users\gerardo.molinero\Desktop\App_SPC_versatil\herramientas_calidad"
+
+3.- python consolidar_turnos.py

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="app_title">SPC Prosesskontroll</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="chart.js"></script>
+</head>
+<body>
+    <div class="lang-selector">
+        <button id="lang-btn">English</button>
+    </div>
+
+    <div class="container">
+        <div id="initial-data-view">
+            <h1 data-translate="config_title">Konfigurasjon av Produksjonsordre</h1>
+            <form id="initial-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="component-number" data-translate="lbl_component">Komponent- / Artikkelnummer:</label>
+                        <input type="text" id="component-number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="order-number" data-translate="lbl_order">Ordrenummer:</label>
+                        <input type="text" id="order-number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="machine" data-translate="lbl_machine">Maskin:</label>
+                        <input type="text" id="machine" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="num-pieces" data-translate="lbl_pieces">Totalt antall deler i ordren:</label>
+                        <input type="text" inputmode="numeric" id="num-pieces" required>
+                    </div>
+                </div>
+                
+                <div class="advanced-settings-zone">
+                    <button type="button" id="unlock-settings-btn" data-translate="btn_advanced_settings">Avanserte innstillinger (Passord)</button>
+                    <div id="advanced-panel" class="hidden">
+                        <h4 data-translate="advanced_title">Systemparamatere</h4>
+                        <div class="form-grid-advanced">
+                            <div class="form-group">
+                                <label for="setting-frequency" data-translate="lbl_set_freq">Målefrekvens (1 hver X deler):</label>
+                                <input type="number" id="setting-frequency" min="1">
+                            </div>
+                            <div class="form-group">
+                                <label for="setting-alarm-count" data-translate="lbl_set_alarm_count">Retrospektive deler ved feil:</label>
+                                <input type="number" id="setting-alarm-count" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label for="setting-ovality-limit" data-translate="lbl_set_ovality">Maksimal Ovalitetsgrense:</label>
+                                <input type="number" id="setting-ovality-limit" step="0.001" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label for="setting-max-failures" data-translate="lbl_set_max_failures">Maksimalt antall feil før stopp:</label>
+                                <input type="number" id="setting-max-failures" min="1">
+                            </div>
+                        </div>
+
+                        <div class="password-management-block" style="margin-top: 15px; padding-top: 15px; border-top: 1px dashed #475569;">
+                            <h5 style="margin: 0 0 10px 0; color: #cbd5e1; font-size: 0.95em;">Sikkerhet - Endre passord</h5>
+                            <div class="password-fields-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <input type="password" id="admin-old-pwd" placeholder="Gammelt passord" style="padding: 8px; font-size: 13px;">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <input type="password" id="admin-new-pwd" placeholder="Nytt passord" style="padding: 8px; font-size: 13px;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="advanced-buttons-row">
+                            <button type="button" id="save-session-btn" data-translate="btn_save_session">Lagre kun for denne ordren</button>
+                            <button type="button" id="save-permanent-btn" data-translate="btn_save_permanent">Fiks endring permanent</button>
+                        </div>
+                    </div>
+                </div>
+
+                <hr>
+                <h3 data-translate="dimensions_title">Dimensjoner som skal måles</h3>
+                
+                <div class="responsive-table-wrapper">
+                    <div id="dimensions-container">
+                        <div class="dimension-group" data-index="1">
+                            <span class="dimension-label-auto">Dim 1</span>
+                            <input type="text" placeholder="Verktøy" class="dimension-tool" data-translate-placeholder="ph_dim_tool" required>
+                            <input type="text" placeholder="Instrument" class="dimension-instrument" data-translate-placeholder="ph_dim_instrument" required>
+                            <input type="text" inputmode="decimal" placeholder="Nominell" class="nominal-value" data-translate-placeholder="ph_nominal" required>
+                            
+                            <div class="tolerance-type-select">
+                                <select class="tolerance-mode-select">
+                                    <option value="absolute" data-translate="opt_abs">Absolutt</option>
+                                    <option value="deviation" data-translate="opt_dev">Avvik</option>
+                                </select>
+                            </div>
+
+                            <input type="text" inputmode="decimal" placeholder="MIN" class="tolerance-min" data-translate-placeholder="ph_tol_min" required>
+                            <input type="text" inputmode="decimal" placeholder="MAKS" class="tolerance-max" data-translate-placeholder="ph_tol_max" required>
+                            
+                            <div class="checkbox-group">
+                                <label class="chk-label">
+                                    <input type="checkbox" class="measure-ovality-chk" checked>
+                                    <span data-translate="lbl_chk_ovality">Ovalitet</span>
+                                </label>
+                            </div>
+                            <div class="remove-btn-placeholder"></div>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" id="add-dimension-btn" data-translate="btn_add_dim">+ Legg til en annen dimensjon</button>
+                <hr>
+                <button type="submit" id="start-btn" data-translate="btn_start">Start måleprosess</button>
+            </form>
+        </div>
+
+        <div id="measurement-view" class="hidden">
+            <div class="reset-zone">
+                <button type="button" id="reset-order-btn" data-translate="btn_reset_order">Nullstill og rediger</button>
+            </div>
+
+            <div class="header-info" id="header-info"></div>
+            <h2 id="measurement-title"></h2>
+            
+            <div id="alarm-message" class="hidden"></div>
+            
+            <div id="dynamic-charts-container"></div>
+            <div id="dynamic-inputs-container"></div>
+            
+            <div class="hardware-connection-zone" style="margin-bottom: 15px;">
+                <button type="button" id="connect-hw-btn" style="background-color: #475569; font-size: 14px; padding: 8px;">🔌 Koble til Måleverktøy (Serieport)</button>
+            </div>
+
+            <div class="action-buttons-group">
+                <button type="button" id="check-btn" data-translate="btn_check">Kontroller og lagre måling</button>
+                <button type="button" id="undo-btn" class="undo-inactive" data-translate="btn_undo">Angre siste måling (Korriger feil)</button>
+            </div>
+            
+            <div class="status-container">
+                <h3 data-translate="results_title">Resultater</h3>
+                <div id="dynamic-status-results"></div>
+                <hr style="border: 0; border-top: 1px solid #334155; margin: 15px 0;">
+                <p><strong data-translate="lbl_res_general">Generelt resultat:</strong> <span id="general-status">-</span></p>
+            </div>
+            
+            <div class="failures-container">
+                <span data-translate="lbl_failures">Registrerte feil:</span> <span id="failure-counter">0 de 0</span>
+            </div>
+            
+            <button id="download-btn" class="hidden" data-translate="btn_download">Prosess fullført - Last ned data (Excel)</button>
+        </div>
+    </div>
+    <script src="automation/factory-alerts.js"></script>
+    <script src="automation/hardware-reader.js"></script>
+    <script src="automation/local-recovery.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
