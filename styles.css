@@ -1,7 +1,7 @@
 body { 
     font-family: Arial, sans-serif; 
     /* CORRECCIÓN SÉNIOR: Extensión de archivo corregida de .png a .jpg para evitar Error 404 */
-    background-image: url('image_f3bffc.jpg'); 
+    background-image: url('image_f3bffc.png'); 
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
